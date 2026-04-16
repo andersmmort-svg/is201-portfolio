@@ -1,0 +1,96 @@
+Build me a complete personal website project for a college web development class. The final result must be clean, professional, readable, fully functional, and ready to host online with GitHub Pages. Please generate all code files, folder structure, and content needed. Make the site polished and visually cohesive, but not flashy or cluttered.
+ 
+Project requirements:
+ 
+1. Professional pages
+ 
+* Create a professional-looking multi-page website, preferably using Bootstrap for the main pages.
+* The site must look modern, clean, and easy to read.
+* Avoid any ugly or distracting design choices like bad color contrast, gimmicky text, or chaotic layouts.
+* All content must work correctly: no broken images, links, buttons, icons, videos, or navigation.
+* Include social/media/contact-style icons only if the links work.
+* Include a résumé section written directly in HTML, not as a PDF.
+* The résumé should include useful, realistic sections such as:
+ 
+  * Education
+  * Work experience
+  * Skills
+  * Honors, awards, leadership, or extracurriculars if helpful
+* Contact information is optional.
+* Make the résumé well-organized and easy to scan.
+ 
+2. From-scratch page
+   Create a separate page from a blank HTML file that does NOT use Bootstrap theme content. This page must be custom-coded with HTML and CSS. It can be about any interesting topic, hobby, or passion, but make it visually appealing and thoughtful.
+ 
+This scratch page must include ALL of the following:
+ 
+* An ordered list with an unordered list nested inside it, or vice versa
+* At least one image that is not from Bootstrap
+* An embedded YouTube video
+* An on-page anchor link
+* A custom background color or background image
+* A linked custom stylesheet created from scratch
+* At least four style definitions in that stylesheet
+* Styles that specify font color
+* Styles that specify font family
+* At least three divs used for layout/positioning/styling blocks of content
+* A live, interactive embedded Tableau visualization (not just a screenshot)
+* A link back to the professional-looking pages
+ 
+3. Custom stylesheet for the scratch page
+   Create a separate CSS file for the scratch page. It must:
+ 
+* Be linked correctly
+* Include at least four custom style definitions
+* Include font color styling
+* Include font family styling
+* Help make the page attractive, readable, and organized
+ 
+4. Small AI-collaborative web app
+   Create a small web app linked from the scratch page.
+ 
+* Keep the app in a single HTML file if possible, with HTML, CSS, and JavaScript together
+* Make it creative, polished, and more impressive than a super basic beginner app
+* It should feel customized, not generic
+* Some possible ideas: personality quiz, study game, guessing game, mini simulator, themed memory game, or another interactive app
+* Make sure it is functional, visually styled, and easy to use
+ 
+5. Hosting readiness
+ 
+* Organize the files so the project can be uploaded directly to GitHub Pages
+* Use relative paths correctly so links and media work online
+* Make sure navigation works across pages
+* Include clear file names and clean structure
+ 
+6. Deliverables
+   Please generate:
+ 
+* index.html as the main homepage
+* Additional professional Bootstrap-style pages as needed
+* A résumé page in HTML
+* A from-scratch page
+* A separate CSS file for the from-scratch page
+* A single-file web app page linked from the scratch page
+* Any supporting assets/folders with correct relative paths
+* A short README with GitHub Pages hosting instructions
+ 
+7. Quality expectations
+ 
+* Make the site feel like a real student portfolio/personal site
+* Use professional writing and realistic content
+* Prioritize readability, spacing, alignment, and consistency
+* Double-check that all required class features are included
+* Do not leave placeholders, broken links, or unfinished sections
+ 
+Please also give me:
+ 
+* the full folder structure
+* the complete code for every file
+* a checklist showing exactly how each assignment requirement is satisfied
+ 
+Make the scratch page about basketball. On the home page, make an about me portion that says I'm a freshman at byu going into the finance program pursuing a career in management consulting. In my spare time you can find me at the beach or engaging in any competitive activity.
+Make the pictures be of blank
+Use attached resume attach resume
+Use a blue colors scheme
+
+

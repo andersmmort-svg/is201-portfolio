@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basketball Trivia Challenge</title>
+    <style>
+        :root {
+            --primary: #d35400;
+            --secondary: #2c3e50;
+            --light: #ecf0f1;
+            --success: #27ae60;
+            --error: #c0392b;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--secondary);
+            color: var(--light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .app-container {
+            background-color: white;
+            color: var(--secondary);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 {
+            color: var(--primary);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+        .question-box {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            min-height: 60px;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .option-btn {
+            background-color: var(--light);
+            border: 2px solid var(--secondary);
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        .option-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .option-btn.correct {
+            background-color: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+        .option-btn.wrong {
+            background-color: var(--error);
+            color: white;
+            border-color: var(--error);
+        }
+        .score-display {
+            margin-top: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        .progress-bar {
+            height: 10px;
+            background-color: #ddd;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary);
+            width: 0%;
+            transition: width 0.3s;
+        }
+        .nav-links {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        .nav-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        #result-screen {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div id="game-screen">
+            <h1>Basketball Trivia</h1>
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <div id="question-text" class="question-box">Loading question...</div>
+            <div id="options" class="options-grid">
+                <!-- Options will be generated here -->
+            </div>
+            <div class="score-display">
+                Score: <span id="current-score">0</span>
+            </div>
+        </div>
+
+        <div id="result-screen">
+            <h1>Game Over!</h1>
+            <p id="final-message" style="font-size: 1.2rem; margin-bottom: 20px;"></p>
+            <div style="font-size: 2.5rem; font-weight: bold; color: var(--primary); margin-bottom: 30px;">
+                <span id="final-score">0</span> / <span id="total-questions">0</span>
+            </div>
+            <button onclick="restartGame()" class="option-btn" style="background-color: var(--primary); color: white; border: none; padding: 15px 40px;">Play Again</button>
+        </div>
+
+        <div class="nav-links">
+            <a href="scratch.html">← Back to Basketball Page</a>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                q: "Who holds the record for the most points in a single NBA game?",
+                options: ["Michael Jordan", "Kobe Bryant", "Wilt Chamberlain", "LeBron James"],
+                correct: 2
+            },
+            {
+                q: "Which team has won the most NBA championships in history?",
+                options: ["Los Angeles Lakers", "Boston Celtics", "Golden State Warriors", "Chicago Bulls"],
+                correct: 1
+            },
+            {
+                q: "What is the height of a standard NBA basketball hoop?",
+                options: ["9 feet", "10 feet", "11 feet", "12 feet"],
+                correct: 1
+            },
+            {
+                q: "Which player is the NBA's all-time leading scorer?",
+                options: ["Kareem Abdul-Jabbar", "Karl Malone", "Michael Jordan", "LeBron James"],
+                correct: 3
+            },
+            {
+                q: "What is the diameter of a standard basketball rim in inches?",
+                options: ["16 inches", "18 inches", "20 inches", "22 inches"],
+                correct: 1
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let canAnswer = true;
+
+        function loadQuestion() {
+            canAnswer = true;
+            const q = questions[currentQuestionIndex];
+            document.getElementById('question-text').innerText = q.q;
+            
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            q.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = option;
+                btn.onclick = () => checkAnswer(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            const progress = ((currentQuestionIndex) / questions.length) * 100;
+            document.getElementById('progress-fill').style.width = progress + '%';
+        }
+
+        function checkAnswer(selectedIndex, btn) {
+            if (!canAnswer) return;
+            canAnswer = false;
+
+            const q = questions[currentQuestionIndex];
+            const buttons = document.querySelectorAll('.option-btn');
+
+            if (selectedIndex === q.correct) {
+                score++;
+                btn.classList.add('correct');
+                document.getElementById('current-score').innerText = score;
+            } else {
+                btn.classList.add('wrong');
+                buttons[q.correct].classList.add('correct');
+            }
+
+            setTimeout(() => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < questions.length) {
+                    loadQuestion();
+                } else {
+                    showResults();
+                }
+            }, 1500);
+        }
+
+        function showResults() {
+            document.getElementById('game-screen').style.display = 'none';
+            document.getElementById('result-screen').style.display = 'block';
+            document.getElementById('final-score').innerText = score;
+            document.getElementById('total-questions').innerText = questions.length;
+            
+            let msg = "";
+            if (score === questions.length) msg = "Perfect Game! You're a basketball pro!";
+            else if (score >= questions.length / 2) msg = "Great job! You know your basketball.";
+            else msg = "Good effort! Time to hit the books (or the court).";
+            
+            document.getElementById('final-message').innerText = msg;
+            document.getElementById('progress-fill').style.width = '100%';
+        }
+
+        function restartGame() {
+            currentQuestionIndex = 0;
+            score = 0;
+            document.getElementById('current-score').innerText = '0';
+            document.getElementById('game-screen').style.display = 'block';
+            document.getElementById('result-screen').style.display = 'none';
+            loadQuestion();
+        }
+
+        // Initialize game
+        loadQuestion();
+    </script>
+</body>
+</html>

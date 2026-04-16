@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résumé | Anders Mortensen</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --byu-blue: #002E5D;
+            --accent-blue: #0056b3;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            background-color: #f4f7f6;
+        }
+        .navbar {
+            background-color: var(--byu-blue);
+        }
+        .navbar-brand, .nav-link {
+            color: white !important;
+        }
+        .resume-container {
+            background: white;
+            padding: 50px;
+            margin-top: 50px;
+            margin-bottom: 50px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        .section-title {
+            color: var(--byu-blue);
+            border-bottom: 2px solid var(--byu-blue);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .experience-item, .education-item {
+            margin-bottom: 25px;
+        }
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+        .item-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .item-date {
+            color: #777;
+            font-style: italic;
+        }
+        .item-subtitle {
+            font-style: italic;
+            color: var(--accent-blue);
+            margin-bottom: 10px;
+        }
+        footer {
+            background-color: #f8f9fa;
+            padding: 30px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Anders Mortensen</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="resume.html">Résumé</a></li>
+                    <li class="nav-item"><a class="nav-link" href="scratch.html">Basketball Hobby</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Résumé Content -->
+    <div class="container">
+        <div class="resume-container mx-auto" style="max-width: 900px;">
+            <div class="text-center mb-5">
+                <h1 class="fw-bold">Anders Mortensen</h1>
+                <p class="text-muted">(714) 512-4702 | andersmmort@gmail.com | <a href="https://www.linkedin.com/in/andersmortensen1">linkedin.com/in/andersmortensen1</a></p>
+            </div>
+
+            <!-- Education -->
+            <section class="education-section">
+                <h2 class="section-title"><i class="fas fa-graduation-cap me-2"></i> Education</h2>
+                <div class="education-item">
+                    <div class="item-header">
+                        <span class="item-title">Brigham Young University</span>
+                        <span class="item-date">Anticipated Apr 2029</span>
+                    </div>
+                    <div class="item-subtitle">Bachelor of Science in Pre-Business | Provo, UT</div>
+                    <ul>
+                        <li>GPA: 3.72/4.00</li>
+                        <li>Organizations: Finance Society</li>
+                        <li>Relevant Coursework: Accounting 200, Information Systems 110 (Excel), Information Systems 201</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Experience -->
+            <section class="experience-section">
+                <h2 class="section-title"><i class="fas fa-briefcase me-2"></i> Experience</h2>
+                <div class="experience-item">
+                    <div class="item-header">
+                        <span class="item-title">Medical Records Analyst</span>
+                        <span class="item-date">Jul 2025 – Sep 2025</span>
+                    </div>
+                    <div class="item-subtitle">Salus Homecare | Irvine, CA</div>
+                    <ul>
+                        <li>Analyzed electronic medical records (EMR) to verify regulatory and documentation compliance.</li>
+                        <li>Executed high volume outbound communication with physician offices to accelerate order completion.</li>
+                        <li>Managed sensitive healthcare data while ensuring accurate documentation in EMR to support billing and revenue cycle.</li>
+                    </ul>
+                </div>
+                <div class="experience-item">
+                    <div class="item-header">
+                        <span class="item-title">Youth Community Engagement Associate</span>
+                        <span class="item-date">Jul 2022 – May 2023</span>
+                    </div>
+                    <div class="item-subtitle">City of Irvine | Irvine, CA</div>
+                    <ul>
+                        <li>Supported planning and execution of city sponsored community events in partnership with the Office of the Vice Mayor.</li>
+                        <li>Coordinated outreach efforts with local high schools to increase event attendance and participation metrics.</li>
+                    </ul>
+                </div>
+                <div class="experience-item">
+                    <div class="item-header">
+                        <span class="item-title">Store Associate</span>
+                        <span class="item-date">Oct 2021 – Apr 2023</span>
+                    </div>
+                    <div class="item-subtitle">Yogurtland | Irvine, CA</div>
+                    <ul>
+                        <li>Processed cash and card transactions while maintaining accurate records of company transactions.</li>
+                        <li>Supported daily store operations including inventory restocking and cleanliness standards.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Volunteer Experience -->
+            <section class="volunteer-section">
+                <h2 class="section-title"><i class="fas fa-hands-helping me-2"></i> Volunteer Experience</h2>
+                <div class="experience-item">
+                    <div class="item-header">
+                        <span class="item-title">Volunteer Representative</span>
+                        <span class="item-date">Jul 2023 – Jul 2025</span>
+                    </div>
+                    <div class="item-subtitle">The Church of Jesus Christ of Latter-Day Saints | Flagstaff, AZ</div>
+                    <ul>
+                        <li>Delivered structured trainings and one on one outreach to diverse communities.</li>
+                        <li>Managed daily schedules, performance goals, and weekly reporting metrics in a results-driven environment.</li>
+                        <li>Collaborated with team members and local leadership to plan outreach and community service initiatives.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Skills & Interests -->
+            <section class="skills-section">
+                <h2 class="section-title"><i class="fas fa-tools me-2"></i> Skills & Interests</h2>
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Skills:</strong> Microsoft Excel (Formulas, Data Organization), Database and Records Systems, Financial Statement Fundamentals</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Interests:</strong> Financial Markets and Investing, Sports/Active Lifestyle, BYU Athletics, Community Service</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Honors & Leadership -->
+            <section class="honors-section">
+                <h2 class="section-title"><i class="fas fa-award me-2"></i> Honors & Leadership</h2>
+                <ul>
+                    <li><strong>Eagle Scout, Boy Scouts of America:</strong> Led a community service initiative in partnership with Hoag Hospital to support homeless patient discharge needs.</li>
+                </ul>
+            </section>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <p class="text-muted mb-0">&copy; 2026 Anders Mortensen. Built for Web Development Class.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
