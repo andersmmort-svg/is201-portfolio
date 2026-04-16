@@ -24,11 +24,12 @@
             color: white !important;
         }
         .hero-section {
-            background: linear-gradient(rgba(0, 46, 93, 0.8), rgba(0, 46, 93, 0.8)), url('https://images.unsplash.com/photo-1541339907198-e08756ebafe3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            /* Updated to use the beach image as background */
+            background: linear-gradient(rgba(0, 46, 93, 0.7), rgba(0, 46, 93, 0.7)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1353&q=80');
             background-size: cover;
             background-position: center;
             color: white;
-            padding: 100px 0;
+            padding: 120px 0;
             text-align: center;
         }
         .btn-primary {
@@ -37,6 +38,12 @@
         }
         .btn-primary:hover {
             background-color: var(--accent-blue);
+        }
+        .profile-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
         }
         footer {
             background-color: #f8f9fa;
@@ -76,10 +83,11 @@
     <!-- About Me Section -->
     <section class="container my-5 py-5">
         <div class="row align-items-center">
-            <div class="col-md-6">
-                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Beach sunset" class="img-fluid rounded shadow">
+            <div class="col-md-5">
+                <!-- Updated with the user's portrait -->
+                <img src="assets/portrait.jpg" alt="Anders Mortensen Portrait" class="profile-img mb-4 mb-md-0">
             </div>
-            <div class="col-md-6">
+            <div class="col-md-7 ps-md-5">
                 <h2 class="mb-4">About Me</h2>
                 <p class="lead">
                     I'm a freshman at BYU going into the finance program, pursuing a career in management consulting. 
@@ -100,7 +108,7 @@
     <!-- Footer -->
     <footer class="text-center">
         <div class="container">
-            <p class="text-muted mb-0">&copy; 2026 Anders Mortensen. Built for Web Development Class.</p>
+            <p class="text-muted mb-0">&copy; 2026 Anders Mortensen. Built for IS201.</p>
         </div>
     </footer>
 
